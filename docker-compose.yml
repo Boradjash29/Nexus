@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    container_name: prochat-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - MONGO_URI=mongodb+srv://jashborad13_db_user:kR8jDLBnnsoJbOF6@cluster0.mw4pnq2.mongodb.net/prochat
+      - JWT_SECRET=super_secret_jwt_key_12345
+    networks:
+      - chat-network
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: prochat-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - chat-network
+    restart: always
+
+networks:
+  chat-network:
+    driver: bridge
